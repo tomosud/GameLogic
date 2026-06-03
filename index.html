@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameLogic Docs</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <!-- Markdown パーサ / サニタイザ / シンタックスハイライト（CDN） -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11/build/styles/github.min.css" />
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11/build/highlight.min.js"></script>
+</head>
+<body>
+  <header id="topbar">
+    <button id="menuToggle" aria-label="メニュー">☰</button>
+    <span class="brand">📘 GameLogic Docs</span>
+  </header>
+  <div id="layout">
+    <aside id="sidebar">
+      <input id="filter" type="search" placeholder="ファイルを絞り込み…" />
+      <nav id="nav"></nav>
+      <div id="meta"></div>
+    </aside>
+    <main id="content"><p>読み込み中…</p></main>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

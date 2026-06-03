@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""リポジトリ内の Markdown を走査して manifest.json を生成する。
+
+Webビューア(index.html) が読み込むファイル一覧を作る。
+ローカルでは preview.bat 経由、ホスティングでは GitHub Actions から実行される。
+"""
+import json
+import os
+import re
+import datetime
+
+# tools/ の親をリポジトリルートとみなす
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# 走査から除外するディレクトリ
+EXCLUDE_DIRS = {
+    ".git", ".github", "temp", "tmp", ".venv", "venv",
+    "node_modules", "assets", "tools", "__pycache__",
+}
+
+H1_RE = re.compile(r"^#\s+(.+?)\s*$")
+
+
+def title_of(path: str) -> str:
+    """先頭の H1 見出しをタイトルにする。無ければファイル名。"""
+    try:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                m = H1_RE.match(line.strip())
+                if m:
+                    return m.group(1).strip()
+    except OSError:
+        pass
+    return os.path.splitext(os.path.basename(path))[0]
+
+
+def collect() -> list[dict]:
+    files: list[dict] = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        # 除外ディレクトリ・隠しディレクトリを枝刈り
+        dirnames[:] = [
+            d for d in dirnames
+            if d not in EXCLUDE_DIRS and not d.startswith(".")
+        ]
+        for fn in filenames:
+            if fn.lower().endswith(".md"):
+                full = os.path.join(dirpath, fn)
+                rel = os.path.relpath(full, ROOT).replace("\\", "/")
+                files.append({"path": rel, "title": title_of(full)})
+
+    # README.md を先頭に、その後はパス順
+    files.sort(key=lambda x: (0 if x["path"].lower() == "readme.md" else 1, x["path"]))
+    return files
+
+
+def main() -> None:
+    files = collect()
+    manifest = {
+        "generated": datetime.datetime.now().isoformat(timespec="seconds"),
+        "files": files,
+    }
+    out = os.path.join(ROOT, "manifest.json")
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+    print(f"Wrote {out} ({len(files)} markdown files)")
+    for item in files:
+        print(f"  - {item['path']}")
+
+
+if __name__ == "__main__":
+    main()

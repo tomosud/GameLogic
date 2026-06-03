@@ -1,0 +1,18 @@
+# 中間ファイル・作業用テンポラリ（Gitにはコミットしない）
+/temp/
+/tmp/
+
+# Webビューア用の自動生成ファイル（bat / GitHub Actions が生成）
+/manifest.json
+
+# Python 仮想環境
+/.venv/
+/venv/
+__pycache__/
+*.pyc
+
+# OS / エディタ
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
