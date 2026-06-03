@@ -22,6 +22,7 @@ H1_RE = re.compile(r"^#\s+(.+?)\s*$")
 DOC_ORDER = {
     "MDA": 10,
     "GameFlow": 20,
+    "SDTGameMotivation": 30,
 }
 DOC_FILE_ORDER = {
     "translation.md": 10,

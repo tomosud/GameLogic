@@ -38,6 +38,17 @@
 | [05 要約](docs/GameFlow/summary.md) | GameFlow の8要素と検証結果の要点 |
 | [06 解説](docs/GameFlow/explanation.md) | 設計チェックリスト・実践への落とし込み |
 
+#### 第3資料：ビデオゲームの動機づけ（SDT）
+
+原論文: Ryan, Rigby, Przybylski "The Motivational Pull of Video Games: A Self-Determination Theory Approach" (*Motivation and Emotion*, 2006)
+原本: [source/2006_RyanRigbyPrzybylski_MandE.pdf](source/2006_RyanRigbyPrzybylski_MandE.pdf)
+
+| 章 | 内容 |
+|----|------|
+| [07 全文翻訳](docs/SDTGameMotivation/translation.md) | 原論文の日本語全文訳（主要な表を Markdown 表として再構成） |
+| [08 要約](docs/SDTGameMotivation/summary.md) | SDT の3欲求と4研究の要点 |
+| [09 解説](docs/SDTGameMotivation/explanation.md) | 設計チェックリスト・実践への落とし込み |
+
 ---
 
 ## Webページとして読む
@@ -106,6 +117,22 @@ Clear Goals / Feedback / Immersion / Social Interaction
 
 ---
 
+## SDTゲーム動機づけ論文とは（超概要）
+
+ゲームの楽しさや継続意図を、自己決定理論（Self-Determination Theory: SDT）の基本的心理欲求から説明する研究。
+
+```
+Autonomy（自律性） / Competence（有能感） / Relatedness（関係性）
+```
+
+- 「自分で選んでいる」「うまくできる」「他者とつながっている」という感覚が、楽しさや将来プレイ意図を予測する。
+- 直感的操作やプレゼンスは、それ自体が目的というより、欲求充足へ到達するための入口として扱える。
+- 表を含む実証結果を、設計チェックに使いやすい形に整理している。
+
+詳細は各ドキュメントへ。
+
+---
+
 ## ディレクトリ
 
 ```
@@ -118,7 +145,8 @@ Clear Goals / Feedback / Immersion / Social Interaction
 ├── tools/           … manifest 生成スクリプト
 ├── docs/            … ドキュメント本体
 │   ├── MDA/         … MDA資料（translation / summary / explanation / images）
-│   └── GameFlow/    … GameFlow資料（translation / summary / explanation / images）
+│   ├── GameFlow/    … GameFlow資料（translation / summary / explanation / images）
+│   └── SDTGameMotivation/ … SDTゲーム動機づけ資料（translation / summary / explanation / images）
 ├── source/          … 元資料（PDF等の原本）
 ├── temp/            … 中間ファイル（Git管理外 / .gitignore）
 └── .github/workflows/pages.yml … GitHub Pages 自動デプロイ

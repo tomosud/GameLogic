@@ -22,14 +22,20 @@ GameLogic/
 │   │   ├── summary.md
 │   │   ├── explanation.md
 │   │   └── images/      … MDA.pdf から抽出した図版
-│   └── GameFlow/
+│   ├── GameFlow/
+│   │   ├── translation.md
+│   │   ├── summary.md
+│   │   ├── explanation.md
+│   │   └── images/      … GameFlow PDF から抽出した図版
+│   └── SDTGameMotivation/
 │       ├── translation.md
 │       ├── summary.md
 │       ├── explanation.md
-│       └── images/      … GameFlow PDF から抽出した図版
+│       └── images/      … PDF から抽出した図版・表画像（必要時）
 ├── source/              … 元資料（PDF等）。原本はここに置く
 │   ├── MDA.pdf
-│   └── GameFlow_A_Model_for_Evaluating_Player_E.pdf
+│   ├── GameFlow_A_Model_for_Evaluating_Player_E.pdf
+│   └── 2006_RyanRigbyPrzybylski_MandE.pdf
 ├── temp/                … 中間ファイル置き場（Git管理外）
 └── .github/workflows/   … pages.yml（GitHub Pages 自動デプロイ）
 ```
