@@ -8,6 +8,15 @@
 
 const state = { files: [], current: null };
 
+const legacyPaths = {
+  'docs/01_MDA_translation.md': 'docs/MDA/translation.md',
+  'docs/02_MDA_summary.md': 'docs/MDA/summary.md',
+  'docs/03_MDA_explanation.md': 'docs/MDA/explanation.md',
+  'docs/04_GameFlow_translation.md': 'docs/GameFlow/translation.md',
+  'docs/05_GameFlow_summary.md': 'docs/GameFlow/summary.md',
+  'docs/06_GameFlow_explanation.md': 'docs/GameFlow/explanation.md',
+};
+
 // ---- marked / highlight.js 設定 ----
 if (window.marked) {
   marked.setOptions({
@@ -73,7 +82,8 @@ function buildSidebar(files) {
   nav.innerHTML = '';
   const groups = {};
   for (const f of files) {
-    const seg = f.path.includes('/') ? f.path.split('/')[0] : '（ルート）';
+    const segs = f.path.split('/');
+    const seg = segs[0] === 'docs' && segs.length > 2 ? segs[1] : (f.path.includes('/') ? segs[0] : '（ルート）');
     (groups[seg] = groups[seg] || []).push(f);
   }
   for (const [group, items] of Object.entries(groups)) {
@@ -105,6 +115,7 @@ function setMeta(text) {
 // ---- レンダリング ----
 async function render(path) {
   const content = document.getElementById('content');
+  path = resolveLegacyPath(path);
   const file = state.files.find((f) => f.path === path) || state.files[0];
   if (!file) {
     content.innerHTML = '<p>表示できる Markdown が見つかりませんでした。</p>';
@@ -218,12 +229,21 @@ function onHashChange() {
   const raw = decodeURI(location.hash.slice(1));
   if (!raw) { render(defaultPath()); return; }
   const [p, frag] = raw.split('#');
-  if (state.files.some((f) => f.path === p)) {
-    if (p !== state.current) render(p).then(() => scrollToId(frag));
+  const path = resolveLegacyPath(p);
+  if (state.files.some((f) => f.path === path)) {
+    if (path !== p) {
+      location.replace('#' + encodeURI(path) + (frag ? '#' + frag : ''));
+      return;
+    }
+    if (path !== state.current) render(path).then(() => scrollToId(frag));
     else scrollToId(frag);
   } else {
     scrollToId(raw); // ページ内アンカー扱い
   }
+}
+
+function resolveLegacyPath(path) {
+  return legacyPaths[path] || path;
 }
 
 function defaultPath() {

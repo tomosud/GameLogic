@@ -19,12 +19,21 @@ EXCLUDE_DIRS = {
 }
 
 H1_RE = re.compile(r"^#\s+(.+?)\s*$")
+DOC_ORDER = {
+    "MDA": 10,
+    "GameFlow": 20,
+}
+DOC_FILE_ORDER = {
+    "translation.md": 10,
+    "summary.md": 20,
+    "explanation.md": 30,
+}
 
 
 def title_of(path: str) -> str:
     """先頭の H1 見出しをタイトルにする。無ければファイル名。"""
     try:
-        with open(path, encoding="utf-8") as f:
+        with open(path, encoding="utf-8-sig") as f:
             for line in f:
                 m = H1_RE.match(line.strip())
                 if m:
@@ -48,9 +57,32 @@ def collect() -> list[dict]:
                 rel = os.path.relpath(full, ROOT).replace("\\", "/")
                 files.append({"path": rel, "title": title_of(full)})
 
-    # README.md を先頭に、その後はパス順
-    files.sort(key=lambda x: (0 if x["path"].lower() == "readme.md" else 1, x["path"]))
+    files.sort(key=sort_key)
     return files
+
+
+def sort_key(item: dict) -> tuple:
+    path = item["path"]
+    lower = path.lower()
+    if lower == "readme.md":
+        return (0, "", 0, path)
+    if lower == "docs/00_workflow.md":
+        return (1, "", 0, path)
+
+    parts = path.split("/")
+    if len(parts) >= 3 and parts[0] == "docs":
+        doc = parts[1]
+        filename = parts[-1]
+        return (
+            2,
+            DOC_ORDER.get(doc, 1000),
+            doc.lower(),
+            DOC_FILE_ORDER.get(filename, 1000),
+            filename.lower(),
+            path,
+        )
+
+    return (3, path)
 
 
 def main() -> None:

@@ -1,11 +1,11 @@
-# GameFlow: ゲームにおけるプレイヤーの楽しさを評価するためのモデル（全文翻訳）
+﻿# GameFlow: ゲームにおけるプレイヤーの楽しさを評価するためのモデル（全文翻訳）
 
 > 原題: **GameFlow: A Model for Evaluating Player Enjoyment in Games**  
 > 著者: Penelope Sweetser and Peta Wyeth  
 > 出典: *ACM Computers in Entertainment*, Vol. 3, No. 3, July 2005, Article 3A  
-> 原本: [source/GameFlow_A_Model_for_Evaluating_Player_E.pdf](../source/GameFlow_A_Model_for_Evaluating_Player_E.pdf)
+> 原本: [source/GameFlow_A_Model_for_Evaluating_Player_E.pdf](../../source/GameFlow_A_Model_for_Evaluating_Player_E.pdf)
 >
-> 本ファイルは、原論文の構成に沿って日本語化した学習用の訳である。図版は PDF から抽出したスクリーンショットを `docs/images/` に保存し、本文中の対応箇所に配置した。
+> 本ファイルは、原論文の構成に沿って日本語化した学習用の訳である。図版は PDF から抽出したスクリーンショットを `images/` に保存し、本文中の対応箇所に配置した。
 
 ---
 

@@ -1,4 +1,4 @@
-# GameLogic — ゲームロジック学習ノート
+﻿# GameLogic — ゲームロジック学習ノート
 
 ゲームのロジック（メカニクス・ダイナミクス・設計理論など）について学んだ内容を、ドキュメントとしてまとめていくリポジトリ。
 資料を読み込み → 翻訳・要約・解説の形でmdに残し、知識を積み上げていく。
@@ -23,9 +23,9 @@
 
 | 章 | 内容 |
 |----|------|
-| [01 全文翻訳](docs/01_MDA_translation.md) | 原論文の日本語全文訳（原文の構成を保持） |
-| [02 要約](docs/02_MDA_summary.md) | 要点を素早く把握するためのまとめ |
-| [03 解説](docs/03_MDA_explanation.md) | 背景・噛み砕き・批判・実践チェックリスト |
+| [01 全文翻訳](docs/MDA/translation.md) | 原論文の日本語全文訳（原文の構成を保持） |
+| [02 要約](docs/MDA/summary.md) | 要点を素早く把握するためのまとめ |
+| [03 解説](docs/MDA/explanation.md) | 背景・噛み砕き・批判・実践チェックリスト |
 
 #### 第2資料：GameFlow
 
@@ -34,9 +34,9 @@
 
 | 章 | 内容 |
 |----|------|
-| [04 全文翻訳](docs/04_GameFlow_translation.md) | 原論文の日本語全文訳（図版と評価表を含む） |
-| [05 要約](docs/05_GameFlow_summary.md) | GameFlow の8要素と検証結果の要点 |
-| [06 解説](docs/06_GameFlow_explanation.md) | MDAとの関係・設計チェックリスト・実践への落とし込み |
+| [04 全文翻訳](docs/GameFlow/translation.md) | 原論文の日本語全文訳（図版と評価表を含む） |
+| [05 要約](docs/GameFlow/summary.md) | GameFlow の8要素と検証結果の要点 |
+| [06 解説](docs/GameFlow/explanation.md) | 設計チェックリスト・実践への落とし込み |
 
 ---
 
@@ -65,6 +65,8 @@
 2. リポジトリの **Settings → Pages → Build and deployment → Source** を **「GitHub Actions」** に設定する。
 3. `main` に push するたびに、`manifest.json` を自動生成してサイトを再デプロイする。
    公開URL: `https://<ユーザー名>.github.io/<リポジトリ名>/`
+
+> `actions/deploy-pages` が `Failed to create deployment (status: 404)` で失敗する場合は、GitHub Pages が未有効か Source が GitHub Actions になっていない。上記の Settings → Pages 設定を一度保存してから再実行する。
 
 使用している技術: 静的ホスティング（GitHub Pages）＋ クライアントサイドの [marked.js](https://marked.js.org/)（Markdown→HTML）、DOMPurify（サニタイズ）、highlight.js（コード装飾）。サーバ側ビルドは manifest 生成のみ。
 
@@ -98,7 +100,7 @@ Clear Goals / Feedback / Immersion / Social Interaction
 
 - 「面白い/面白くない」を、集中・挑戦・スキル・制御・目標・フィードバック・没入・社会性に分解して見る。
 - Warcraft 3 と Lords of EverQuest の比較評価で、高評価ゲームと低評価ゲームを区別できることを示した。
-- MDA の Aesthetics（体験）を点検し、Mechanics（ルール・実装）へ戻すための実用的なチェックリストとして使える。
+- ゲームの楽しさを、レビューや設計チェックで扱いやすい評価項目に分解できる。
 
 詳細は各ドキュメントへ。
 
@@ -115,6 +117,8 @@ Clear Goals / Feedback / Immersion / Social Interaction
 ├── assets/          … ビューアの JS・CSS
 ├── tools/           … manifest 生成スクリプト
 ├── docs/            … ドキュメント本体
+│   ├── MDA/         … MDA資料（translation / summary / explanation / images）
+│   └── GameFlow/    … GameFlow資料（translation / summary / explanation / images）
 ├── source/          … 元資料（PDF等の原本）
 ├── temp/            … 中間ファイル（Git管理外 / .gitignore）
 └── .github/workflows/pages.yml … GitHub Pages 自動デプロイ

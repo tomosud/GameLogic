@@ -1,7 +1,7 @@
-# MDA フレームワーク 要約
+﻿# MDA フレームワーク 要約
 
 > 対象論文: Hunicke, LeBlanc, Zubek "MDA: A Formal Approach to Game Design and Game Research" (GDC 2001–2004)
-> 全文翻訳: [01_MDA_translation.md](01_MDA_translation.md) ／ 詳しい解説: [03_MDA_explanation.md](03_MDA_explanation.md)
+> 全文翻訳: [translation.md](translation.md) ／ 詳しい解説: [explanation.md](explanation.md)
 
 ---
 

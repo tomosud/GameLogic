@@ -1,4 +1,4 @@
-# 学習・ドキュメント作成ワークフロー
+﻿# 学習・ドキュメント作成ワークフロー
 
 このリポジトリでの作業手順とルールをまとめる。新しい資料を追加するときはこの手順に従う。
 
@@ -17,13 +17,16 @@ GameLogic/
 ├── tools/               … gen_manifest.py（md自動探索）
 ├── docs/                … ドキュメント本体（章ごとにmd分割）
 │   ├── 00_workflow.md       … 本ファイル
-│   ├── 01_MDA_translation.md
-│   ├── 02_MDA_summary.md
-│   ├── 03_MDA_explanation.md
-│   ├── 04_GameFlow_translation.md
-│   ├── 05_GameFlow_summary.md
-│   ├── 06_GameFlow_explanation.md
-│   └── images/          … PDFから抽出した図版
+│   ├── MDA/
+│   │   ├── translation.md
+│   │   ├── summary.md
+│   │   ├── explanation.md
+│   │   └── images/      … MDA.pdf から抽出した図版
+│   └── GameFlow/
+│       ├── translation.md
+│       ├── summary.md
+│       ├── explanation.md
+│       └── images/      … GameFlow PDF から抽出した図版
 ├── source/              … 元資料（PDF等）。原本はここに置く
 │   ├── MDA.pdf
 │   └── GameFlow_A_Model_for_Evaluating_Player_E.pdf
@@ -49,15 +52,15 @@ GameLogic/
 ## ドキュメントの書き方ルール
 
 1. **概要は `README.md`** に置き、全体像とリンク集（目次）の役割を持たせる。
-2. **内容は「章」のように md ファイルへ分割**する。`docs/` 配下に `NN_title.md`（2桁連番）で並べる。
-   - **ファイル名は ASCII（英数字）のみ**にする。日本語はファイル名に使わない（URL・Git・互換性のため）。本文は日本語でよい。
+2. **内容は資料ごとにフォルダ分け**する。`docs/<資料名>/` 配下に次の3点セットを置く。
+   - **フォルダ名・ファイル名は ASCII（英数字）のみ**にする。日本語はパスに使わない（URL・Git・互換性のため）。本文は日本語でよい。
 3. 1つの資料につき、原則として次の3点セットを作る:
-   - **全文翻訳**（`*_translation.md`）— 原文に忠実な日本語訳。
-   - **要約**（`*_summary.md`）— 要点を素早く把握するためのもの。
-   - **解説**（`*_explanation.md`）— 背景・噛み砕き・批判・実践への落とし込み。
+   - **全文翻訳**（`translation.md`）— 原文に忠実な日本語訳。
+   - **要約**（`summary.md`）— 要点を素早く把握するためのもの。
+   - **解説**（`explanation.md`）— 背景・噛み砕き・批判・実践への落とし込み。
 4. md 同士は相対パスでリンクし合い、行き来できるようにする。
 5. 専門用語は初出時に原語（英語）を併記する。
-6. 図版は `docs/images/` に置き、相対パスで埋め込む（`![説明](images/xxx.png)`）。
+6. 図版は `各資料フォルダの images/` に置き、相対パスで埋め込む（`![説明](images/xxx.png)`）。
 
 ---
 
@@ -85,7 +88,7 @@ GameLogic/
 
 1. 原本を `source/` に置く。
 2. 内容を読み取る（必要ならツールを `temp/` と `.venv/` を使って用意）。
-3. `docs/` に `NN_title_translation.md` / `_summary.md` / `_explanation.md` を作成（ファイル名は ASCII）。
+3. `docs/<資料名>/translation.md` / `summary.md` / `explanation.md` を作成（パスは ASCII）。
 4. `README.md` の目次にリンクを追記。
 5. 必要に応じて `temp/` を掃除（Git には乗らない）。
 6. コミットする。

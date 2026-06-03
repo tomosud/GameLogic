@@ -1,7 +1,7 @@
-# GameFlow 要約
+﻿# GameFlow 要約
 
 > 対象論文: Sweetser & Wyeth, **GameFlow: A Model for Evaluating Player Enjoyment in Games**  
-> 全文翻訳: [04_GameFlow_translation.md](04_GameFlow_translation.md) / 解説: [06_GameFlow_explanation.md](06_GameFlow_explanation.md)
+> 全文翻訳: [translation.md](translation.md) / 解説: [explanation.md](explanation.md)
 
 ---
 

@@ -1,4 +1,4 @@
-# MDA：ゲームデザインとゲーム研究への形式的アプローチ（全文翻訳）
+﻿# MDA：ゲームデザインとゲーム研究への形式的アプローチ（全文翻訳）
 
 > 原題: **MDA: A Formal Approach to Game Design and Game Research**
 > 著者: Robin Hunicke, Marc LeBlanc, Robert Zubek
