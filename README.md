@@ -27,6 +27,17 @@
 | [02 要約](docs/02_MDA_summary.md) | 要点を素早く把握するためのまとめ |
 | [03 解説](docs/03_MDA_explanation.md) | 背景・噛み砕き・批判・実践チェックリスト |
 
+#### 第2資料：GameFlow
+
+原論文: Sweetser, Wyeth "GameFlow: A Model for Evaluating Player Enjoyment in Games" (ACM Computers in Entertainment, 2005)
+原本: [source/GameFlow_A_Model_for_Evaluating_Player_E.pdf](source/GameFlow_A_Model_for_Evaluating_Player_E.pdf)
+
+| 章 | 内容 |
+|----|------|
+| [04 全文翻訳](docs/04_GameFlow_translation.md) | 原論文の日本語全文訳（図版と評価表を含む） |
+| [05 要約](docs/05_GameFlow_summary.md) | GameFlow の8要素と検証結果の要点 |
+| [06 解説](docs/06_GameFlow_explanation.md) | MDAとの関係・設計チェックリスト・実践への落とし込み |
+
 ---
 
 ## Webページとして読む
@@ -71,6 +82,23 @@ Mechanics（メカニクス）→ Dynamics（ダイナミクス）→ Aesthetics
 - **デザイナー**は M→D→A の順に作り、**プレイヤー**は A→D→M の順に体験する（視点が逆）。
 - 「楽しさ」を8つの美的分類（感覚/空想/物語/挑戦/仲間意識/発見/表現/没入）に分解して語る。
 - 体験（A）から逆算して、それを支える挙動（D）とルール（M）を設計する＝**体験駆動設計**。
+
+詳細は各ドキュメントへ。
+
+---
+
+## GameFlow とは（超概要）
+
+ゲームの「楽しい」を、フロー理論にもとづく8要素で評価するモデル。
+
+```
+Concentration / Challenge / Player Skills / Control
+Clear Goals / Feedback / Immersion / Social Interaction
+```
+
+- 「面白い/面白くない」を、集中・挑戦・スキル・制御・目標・フィードバック・没入・社会性に分解して見る。
+- Warcraft 3 と Lords of EverQuest の比較評価で、高評価ゲームと低評価ゲームを区別できることを示した。
+- MDA の Aesthetics（体験）を点検し、Mechanics（ルール・実装）へ戻すための実用的なチェックリストとして使える。
 
 詳細は各ドキュメントへ。
 

@@ -20,9 +20,13 @@ GameLogic/
 │   ├── 01_MDA_translation.md
 │   ├── 02_MDA_summary.md
 │   ├── 03_MDA_explanation.md
+│   ├── 04_GameFlow_translation.md
+│   ├── 05_GameFlow_summary.md
+│   ├── 06_GameFlow_explanation.md
 │   └── images/          … PDFから抽出した図版
 ├── source/              … 元資料（PDF等）。原本はここに置く
-│   └── MDA.pdf
+│   ├── MDA.pdf
+│   └── GameFlow_A_Model_for_Evaluating_Player_E.pdf
 ├── temp/                … 中間ファイル置き場（Git管理外）
 └── .github/workflows/   … pages.yml（GitHub Pages 自動デプロイ）
 ```
