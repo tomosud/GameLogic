@@ -117,9 +117,13 @@ async function render(path) {
     if (!res.ok) throw new Error(String(res.status));
     const md = await res.text();
     const html = marked.parse(md);
-    content.innerHTML = window.DOMPurify ? DOMPurify.sanitize(html) : html;
-    addHeadingIds(content);
-    rewriteLinks(content, file.path);
+    const safeHtml = window.DOMPurify ? DOMPurify.sanitize(html) : html;
+    const tpl = document.createElement('template');
+    tpl.innerHTML = safeHtml;
+    addHeadingIds(tpl.content);
+    rewriteLinks(tpl.content, file.path);
+    rewriteImages(tpl.content, file.path);
+    content.replaceChildren(tpl.content.cloneNode(true));
     document.title = (file.title || file.path) + ' — GameLogic Docs';
     window.scrollTo(0, 0);
     content.scrollTop = 0;
@@ -159,6 +163,38 @@ function rewriteLinks(root, basePath) {
       a.target = '_blank'; a.rel = 'noopener';
     }
   });
+}
+
+function rewriteImages(root, basePath) {
+  const baseDir = basePath.includes('/') ? basePath.slice(0, basePath.lastIndexOf('/') + 1) : '';
+  root.querySelectorAll('img[src]').forEach((img) => {
+    const src = img.getAttribute('src');
+    if (shouldKeepUrl(src)) return;
+    img.setAttribute('src', resolveRelativeUrl(src, baseDir));
+  });
+  root.querySelectorAll('img[srcset], source[srcset]').forEach((el) => {
+    const srcset = el.getAttribute('srcset');
+    if (!srcset) return;
+    if (/\bdata:/i.test(srcset)) return;
+    el.setAttribute('srcset', srcset.split(',').map((candidate) => {
+      const parts = candidate.trim().split(/\s+/);
+      if (!parts.length || shouldKeepUrl(parts[0])) return candidate.trim();
+      parts[0] = resolveRelativeUrl(parts[0], baseDir);
+      return parts.join(' ');
+    }).join(', '));
+  });
+}
+
+function shouldKeepUrl(url) {
+  return !url || /^[a-z][a-z0-9+.-]*:/i.test(url) || url.startsWith('//') || url.startsWith('/');
+}
+
+function resolveRelativeUrl(url, baseDir) {
+  const match = url.match(/^([^?#]*)(.*)$/);
+  const path = match ? match[1] : url;
+  const suffix = match ? match[2] : '';
+  if (!path) return url;
+  return encodeURI(normalizePath(baseDir + path)) + suffix;
 }
 
 function normalizePath(p) {
